@@ -1,0 +1,1096 @@
+{
+  "questions": [
+    {
+      "topic": "Midterm Review — Maximum Likelihood Estimation",
+      "question": "What does the likelihood L(θ) represent in maximum likelihood estimation?",
+      "choices": [
+        "The probability of parameters θ given no observed data",
+        "The probability of observing the data given parameters θ",
+        "The gradient of the loss function with respect to θ",
+        "The expected value of the model output over all labels"
+      ],
+      "correct": 1,
+      "explanation": "Likelihood measures how probable the observed data is under a particular choice of parameters θ."
+    },
+    {
+      "topic": "Midterm Review — Maximum Likelihood Estimation",
+      "question": "Why is the log-likelihood commonly used instead of raw likelihood?",
+      "choices": [
+        "It removes the need for a loss function",
+        "It converts sums of probabilities into products",
+        "It converts products into sums and improves stability",
+        "It guarantees the model will avoid local minima"
+      ],
+      "correct": 2,
+      "explanation": "Taking logs turns products of probabilities into sums, making optimization more stable and easier to compute."
+    },
+    {
+      "topic": "Midterm Review — Maximum Likelihood Estimation",
+      "question": "Under Gaussian noise assumptions, MLE leads naturally to which regression objective?",
+      "choices": [
+        "Binary cross-entropy",
+        "Mean absolute error",
+        "Hinge loss",
+        "Mean squared error"
+      ],
+      "correct": 3,
+      "explanation": "When the conditional distribution is Gaussian, maximizing likelihood is equivalent to minimizing squared error."
+    },
+    {
+      "topic": "Midterm Review — Linear Regression",
+      "question": "Why is gradient descent preferred over the normal equation for large datasets?",
+      "choices": [
+        "It always finds the exact closed-form solution",
+        "It avoids matrix inversion and scales better",
+        "It removes the need for a learning rate",
+        "It only works when XᵀX is invertible"
+      ],
+      "correct": 1,
+      "explanation": "Gradient descent is iterative and avoids the expensive matrix inversion required by the normal equation."
+    },
+    {
+      "topic": "Midterm Review — Activation Functions",
+      "question": "Why are multilayer neural networks without activation functions equivalent to a linear model?",
+      "choices": [
+        "Every layer becomes a softmax classifier",
+        "Each hidden unit outputs only binary values",
+        "Compositions of linear transformations remain linear",
+        "Gradient descent cannot update hidden weights"
+      ],
+      "correct": 2,
+      "explanation": "Stacking linear transformations without nonlinear activations can be simplified into a single linear transformation."
+    },
+    {
+      "topic": "Midterm Review — Activation Functions",
+      "question": "Why are activation functions necessary in neural networks?",
+      "choices": [
+        "They allow networks to learn nonlinear mappings",
+        "They guarantee convex optimization surfaces",
+        "They replace the need for training data",
+        "They make every neuron output a probability"
+      ],
+      "correct": 0,
+      "explanation": "Activation functions introduce nonlinearity, allowing networks to model complex relationships beyond linear regression."
+    },
+    {
+      "topic": "Midterm Review — Activation Functions",
+      "question": "What is the major flaw of sigmoid activations in deep networks?",
+      "choices": [
+        "They cannot output values between 0 and 1",
+        "They suffer from vanishing gradients when saturated",
+        "They are non-differentiable at zero",
+        "They always produce sparse hidden activations"
+      ],
+      "correct": 1,
+      "explanation": "For large positive or negative inputs, sigmoid gradients become nearly zero, slowing or stopping learning."
+    },
+    {
+      "topic": "Midterm Review — Activation Functions",
+      "question": "Why is ReLU often a good default activation?",
+      "choices": [
+        "It has constant positive-side gradient and is cheap to compute",
+        "It outputs normalized probabilities for classification",
+        "It avoids all zero gradients for negative inputs",
+        "It is smooth and differentiable everywhere"
+      ],
+      "correct": 0,
+      "explanation": "ReLU is computationally simple and has gradient 1 for positive inputs, helping reduce vanishing-gradient problems."
+    },
+    {
+      "topic": "Midterm Review — Activation Functions",
+      "question": "What is the dying ReLU problem?",
+      "choices": [
+        "A ReLU neuron becomes inactive with zero gradient",
+        "A ReLU neuron outputs values greater than one",
+        "A ReLU neuron changes its activation randomly",
+        "A ReLU neuron normalizes all inputs to zero mean"
+      ],
+      "correct": 0,
+      "explanation": "If a ReLU neuron only receives inputs ≤ 0, its gradient remains zero and it may stop learning."
+    },
+    {
+      "topic": "Midterm Review — Activation Functions",
+      "question": "Which activation is commonly used in BERT, GPT-3, and many Transformers?",
+      "choices": [
+        "ReLU6",
+        "Step",
+        "GELU",
+        "Hard sigmoid"
+      ],
+      "correct": 2,
+      "explanation": "GELU is widely used in Transformer models such as BERT and GPT-style architectures."
+    },
+    {
+      "topic": "Midterm Review — Softmax & Cross-Entropy",
+      "question": "What does softmax output in a multi-class classification model?",
+      "choices": [
+        "A single unbounded regression value",
+        "Independent binary decisions for each class",
+        "A probability distribution over classes",
+        "A fixed hidden representation for each input"
+      ],
+      "correct": 2,
+      "explanation": "Softmax converts logits into class probabilities that sum to 1."
+    },
+    {
+      "topic": "Midterm Review — Softmax & Cross-Entropy",
+      "question": "What does cross-entropy measure?",
+      "choices": [
+        "The difference between true and predicted distributions",
+        "The number of trainable parameters in a network",
+        "The variance of activations across a mini-batch",
+        "The spatial size of convolutional feature maps"
+      ],
+      "correct": 0,
+      "explanation": "Cross-entropy measures how different the predicted distribution is from the true distribution."
+    },
+    {
+      "topic": "Midterm Review — PyTorch",
+      "question": "What is PyTorch autograd responsible for?",
+      "choices": [
+        "Choosing the best model architecture automatically",
+        "Converting images into convolutional filters",
+        "Automatically computing gradients through operations",
+        "Replacing loss functions with analytical solutions"
+      ],
+      "correct": 2,
+      "explanation": "Autograd tracks tensor operations and applies the chain rule to compute gradients during backpropagation."
+    },
+    {
+      "topic": "Midterm Review — PyTorch",
+      "question": "What does torch.nn.CrossEntropyLoss expect as input?",
+      "choices": [
+        "Raw unnormalized logits",
+        "Already-softmaxed probabilities only",
+        "One-hot predictions from the final layer",
+        "Binary labels with sigmoid probabilities"
+      ],
+      "correct": 0,
+      "explanation": "CrossEntropyLoss expects logits and internally applies log-softmax followed by negative log-likelihood loss."
+    },
+    {
+      "topic": "Midterm Review — Optimization & SGD",
+      "question": "What is the main tradeoff controlled by mini-batch size in SGD?",
+      "choices": [
+        "Gradient estimate quality versus computational speed",
+        "Number of classes versus number of logits",
+        "Depth of convolution versus width of convolution",
+        "Batch normalization versus layer normalization"
+      ],
+      "correct": 0,
+      "explanation": "Smaller batches are faster and noisier, while larger batches provide more stable gradient estimates."
+    },
+    {
+      "topic": "Midterm Review — Optimization & SGD",
+      "question": "What problem does momentum help reduce in SGD?",
+      "choices": [
+        "The need for any loss function",
+        "Zig-zagging and noisy gradient directions",
+        "The number of output classes",
+        "The cost of computing softmax probabilities"
+      ],
+      "correct": 1,
+      "explanation": "Momentum builds a velocity from past gradients, smoothing updates and reducing oscillations."
+    },
+    {
+      "topic": "Midterm Review — Optimization & SGD",
+      "question": "What two ideas does Adam combine?",
+      "choices": [
+        "Pooling and convolution",
+        "Softmax and cross-entropy",
+        "Momentum and adaptive scaling",
+        "Dropout and label smoothing"
+      ],
+      "correct": 2,
+      "explanation": "Adam combines momentum-like first moments with RMSProp-like second-moment adaptive learning rates."
+    },
+    {
+      "topic": "Midterm Review — Optimization & SGD",
+      "question": "What is the key difference between Adam and AdamW?",
+      "choices": [
+        "AdamW decouples weight decay from the gradient update",
+        "AdamW removes the adaptive second moment",
+        "AdamW uses only L1 regularization",
+        "AdamW is only used for convolutional networks"
+      ],
+      "correct": 0,
+      "explanation": "AdamW applies weight decay separately rather than mixing it into Adam's adaptive gradient update."
+    },
+    {
+      "topic": "Midterm Review — Regularization",
+      "question": "What is label smoothing intended to reduce?",
+      "choices": [
+        "Overconfident predictions and overfitting",
+        "The number of input features",
+        "The batch size during training",
+        "The need for convolutional layers"
+      ],
+      "correct": 0,
+      "explanation": "Label smoothing replaces hard 0/1 targets with softened labels, discouraging extreme confidence."
+    },
+    {
+      "topic": "Midterm Review — Regularization",
+      "question": "What does dropout do during training?",
+      "choices": [
+        "Randomly removes some activations for the current pass",
+        "Deletes training samples from the dataset permanently",
+        "Freezes all weights in selected layers",
+        "Applies softmax to each hidden layer"
+      ],
+      "correct": 0,
+      "explanation": "Dropout randomly drops units and their connections during training, injecting noise and reducing co-adaptation."
+    },
+    {
+      "topic": "Midterm Review — CNN Fundamentals",
+      "question": "Why do fully connected layers scale poorly for raw images?",
+      "choices": [
+        "They preserve too much spatial locality",
+        "They create many parameters and lose spatial structure",
+        "They can only process grayscale images",
+        "They require adaptive pooling before every neuron"
+      ],
+      "correct": 1,
+      "explanation": "Flattening images destroys spatial relationships and creates huge parameter counts for large inputs."
+    },
+    {
+      "topic": "Midterm Review — CNN Fundamentals",
+      "question": "In a convolutional layer, how deep is each filter relative to the input?",
+      "choices": [
+        "It spans the full input depth",
+        "It spans only one pixel total",
+        "It ignores the channel dimension",
+        "It always has depth equal to one"
+      ],
+      "correct": 0,
+      "explanation": "A convolutional filter is small spatially but extends through the full depth of the input volume."
+    },
+    {
+      "topic": "Midterm Review — CNN Fundamentals",
+      "question": "What does max pooling primarily do?",
+      "choices": [
+        "Expands spatial dimensions using learned filters",
+        "Combines all channels into one probability",
+        "Downsamples feature maps using local maxima",
+        "Replaces convolution with fully connected layers"
+      ],
+      "correct": 2,
+      "explanation": "Max pooling reduces spatial size by taking maximum values over local windows."
+    },
+    {
+      "topic": "Midterm Review — CNN Fundamentals",
+      "question": "What is the benefit of global average pooling near the end of a CNN?",
+      "choices": [
+        "It can replace expensive dense layers with few or zero extra weights",
+        "It increases the feature map height and width",
+        "It makes every feature map use a separate optimizer",
+        "It prevents the model from using softmax"
+      ],
+      "correct": 0,
+      "explanation": "Global average pooling averages feature maps, reducing the need for large fully connected classification heads."
+    },
+    {
+      "topic": "Midterm Review — CNN Architectures",
+      "question": "What key innovation made AlexNet train much faster than earlier sigmoid/tanh CNNs?",
+      "choices": [
+        "Replacing convolution with recurrence",
+        "Using ReLU nonlinearities",
+        "Removing all pooling layers",
+        "Using only 1x1 convolutions"
+      ],
+      "correct": 1,
+      "explanation": "AlexNet used ReLU, which trained faster than sigmoid or tanh activations."
+    },
+    {
+      "topic": "Midterm Review — CNN Architectures",
+      "question": "What design choice is VGGNet especially known for?",
+      "choices": [
+        "Stacking small 3x3 convolution filters in a uniform architecture",
+        "Using only recurrent layers for image classification",
+        "Replacing all convolution layers with attention heads",
+        "Using a single shallow convolution before softmax"
+      ],
+      "correct": 0,
+      "explanation": "VGGNet increased depth using repeated small 3x3 convolutions and a simple uniform design."
+    },
+    {
+      "topic": "Midterm Review — CNN Architectures",
+      "question": "What is the purpose of 1x1 convolutions in GoogLeNet's Inception modules?",
+      "choices": [
+        "To reduce depth and computational cost before larger filters",
+        "To increase only the spatial resolution of feature maps",
+        "To replace the softmax classifier at the output",
+        "To remove all nonlinearities from the module"
+      ],
+      "correct": 0,
+      "explanation": "1x1 convolutions act as bottlenecks, reducing channel depth before expensive 3x3 or 5x5 convolutions."
+    },
+    {
+      "topic": "Midterm Review — ResNet & Normalization",
+      "question": "What problem do ResNet skip connections address?",
+      "choices": [
+        "They help gradients reach earlier layers directly",
+        "They remove the need for convolution filters",
+        "They force every block to use the same width",
+        "They convert classification into regression"
+      ],
+      "correct": 0,
+      "explanation": "Skip connections provide direct gradient paths, making very deep networks easier to train."
+    },
+    {
+      "topic": "Midterm Review — ResNet & Normalization",
+      "question": "What is the structure of a ResNet bottleneck block?",
+      "choices": [
+        "3x3 reduce, 1x1 process, 3x3 restore",
+        "1x1 reduce, 3x3 process, 1x1 restore",
+        "5x5 reduce, pooling process, softmax restore",
+        "Pooling reduce, FC process, 1x1 restore"
+      ],
+      "correct": 1,
+      "explanation": "A ResNet bottleneck uses 1x1 convolution to reduce channels, 3x3 convolution to process, and 1x1 convolution to restore channels."
+    },
+    {
+      "topic": "Midterm Review — ResNet & Normalization",
+      "question": "How does batch normalization compute its statistics for CNN activations?",
+      "choices": [
+        "Across batch and spatial dimensions for each channel",
+        "Across only one sample and one pixel location",
+        "Across only the final class logits",
+        "Across all model weights instead of activations"
+      ],
+      "correct": 0,
+      "explanation": "Batch normalization computes mean and variance over the mini-batch and spatial dimensions, typically per channel."
+    },
+    {
+      "topic": "Midterm Review — ResNet & Normalization",
+      "question": "How does layer normalization differ from batch normalization?",
+      "choices": [
+        "LayerNorm computes statistics independent of batch size",
+        "LayerNorm averages only across the batch dimension",
+        "LayerNorm is used only for image style transfer",
+        "LayerNorm requires synchronized multi-GPU statistics"
+      ],
+      "correct": 0,
+      "explanation": "LayerNorm computes statistics within each sample across features, so it does not depend on the batch."
+    },
+    {
+      "topic": "Midterm Review — ResNeXt & DenseNet",
+      "question": "How does DenseNet connect its layers?",
+      "choices": [
+        "Each layer receives feature maps from all earlier layers",
+        "Each layer receives only the immediately previous layer",
+        "Each layer skips all convolutional computation",
+        "Each layer connects only through average pooling"
+      ],
+      "correct": 0,
+      "explanation": "DenseNet concatenates outputs from all previous layers, encouraging feature reuse and improving gradient flow."
+    },
+    {
+      "topic": "Midterm Review — Efficient CNN Architectures",
+      "question": "What makes MobileNetV1 efficient?",
+      "choices": [
+        "Depthwise separable convolution",
+        "Fully connected layers at every stage",
+        "Large 11x11 convolutions only",
+        "Dense connections between all layers"
+      ],
+      "correct": 0,
+      "explanation": "MobileNetV1 uses depthwise separable convolutions to reduce parameters and computation."
+    },
+    {
+      "topic": "Midterm Review — Efficient CNN Architectures",
+      "question": "What is the channel pattern of MobileNetV2 inverted residual blocks?",
+      "choices": [
+        "Wide to narrow to wide",
+        "Narrow to wide to narrow",
+        "Flat to pooled to recurrent",
+        "Input to softmax to output"
+      ],
+      "correct": 1,
+      "explanation": "MobileNetV2 expands channels, applies efficient depthwise convolution, then projects back down."
+    },
+    {
+      "topic": "Midterm Review — Efficient CNN Architectures",
+      "question": "What does EfficientNet's compound scaling adjust together?",
+      "choices": [
+        "Depth, width, and input resolution",
+        "Batch size, learning rate, and dropout",
+        "Momentum, variance, and weight decay",
+        "Precision, recall, and IoU threshold"
+      ],
+      "correct": 0,
+      "explanation": "EfficientNet scales depth, width, and resolution using a compound coefficient."
+    },
+    {
+      "topic": "Midterm Review — Knowledge Distillation",
+      "question": "What is knowledge distillation?",
+      "choices": [
+        "Training a smaller student model to mimic a larger teacher model",
+        "Training an object detector without bounding box labels",
+        "Replacing logits with handcrafted image features",
+        "Using only hard labels from the original dataset"
+      ],
+      "correct": 0,
+      "explanation": "Knowledge distillation transfers behavior from a larger teacher to a smaller student, often using soft labels."
+    },
+    {
+      "topic": "Midterm Review — Two-Stage Object Detection",
+      "question": "How does R-CNN use region proposals?",
+      "choices": [
+        "It warps proposed regions and processes each through a CNN",
+        "It predicts all boxes from a single dense feature map",
+        "It uses anchors only after non-maximum suppression",
+        "It avoids CNN features and relies on hand-crafted features"
+      ],
+      "correct": 0,
+      "explanation": "R-CNN extracts proposed regions, warps them to a fixed size, and passes each region through a CNN."
+    },
+    {
+      "topic": "Midterm Review — Two-Stage Object Detection",
+      "question": "Why is Fast R-CNN faster than R-CNN?",
+      "choices": [
+        "It uses one CNN pass for the whole image",
+        "It removes all region proposals",
+        "It runs 2000 CNN passes per image",
+        "It performs classification before feature extraction"
+      ],
+      "correct": 0,
+      "explanation": "Fast R-CNN computes a shared convolutional feature map once, then extracts RoI features from it."
+    },
+    {
+      "topic": "Midterm Review — Two-Stage Object Detection",
+      "question": "What is the role of the Region Proposal Network in Faster R-CNN?",
+      "choices": [
+        "Generate object proposals from shared convolutional features",
+        "Replace all classification losses with reconstruction loss",
+        "Perform final class-based non-maximum suppression only",
+        "Compute sentence embeddings for image captions"
+      ],
+      "correct": 0,
+      "explanation": "The RPN predicts objectness scores and bounding box adjustments for anchors using shared CNN features."
+    },
+    {
+      "topic": "Midterm Review — Two-Stage Object Detection",
+      "question": "How do anchors help Faster R-CNN handle variable numbers of objects?",
+      "choices": [
+        "They provide fixed reference boxes for objectness and box regression",
+        "They convert all images into the same number of classes",
+        "They remove the need for foreground/background classification",
+        "They guarantee every prediction is a true positive"
+      ],
+      "correct": 0,
+      "explanation": "Anchors turn object detection into deciding whether each fixed reference box contains an object and how to adjust it."
+    },
+    {
+      "topic": "Midterm Review — Two-Stage Object Detection",
+      "question": "What does non-maximum suppression do?",
+      "choices": [
+        "Discards lower-scoring overlapping boxes for the same object",
+        "Increases every confidence score above the threshold",
+        "Converts bounding boxes into segmentation masks",
+        "Computes the average precision for every class"
+      ],
+      "correct": 0,
+      "explanation": "NMS removes redundant proposals that overlap heavily with a higher-scoring proposal."
+    },
+    {
+      "topic": "Midterm Review — Object Detection Evaluation",
+      "question": "When is a detection considered a true positive in mAP evaluation?",
+      "choices": [
+        "When it has the right class and sufficient IoU with an unmatched ground truth",
+        "When it has the highest score among all predictions only",
+        "When it overlaps any object regardless of class label",
+        "When it is produced before non-maximum suppression"
+      ],
+      "correct": 0,
+      "explanation": "A true positive requires correct class, confidence above threshold, sufficient IoU, and no duplicate match to the same ground truth."
+    },
+    {
+      "topic": "Midterm Review — Object Detection Evaluation",
+      "question": "Why is accuracy unreliable for object detection datasets?",
+      "choices": [
+        "Detection datasets often have class imbalance and many background regions",
+        "Accuracy cannot be computed for neural network outputs",
+        "Accuracy ignores the number of classes completely",
+        "Detection models never produce confidence scores"
+      ],
+      "correct": 0,
+      "explanation": "Accuracy can be misleading because object detection involves nonuniform class distributions, localization, confidence thresholds, and background."
+    },
+    {
+      "topic": "Midterm Review — Object Detection Evaluation",
+      "question": "What does average precision represent?",
+      "choices": [
+        "The area under the precision-recall curve for one class",
+        "The average IoU of all predicted boxes only",
+        "The number of correct classes divided by all pixels",
+        "The final softmax probability of the true label"
+      ],
+      "correct": 0,
+      "explanation": "AP summarizes the precision-recall curve for a single class."
+    },
+    {
+      "topic": "Midterm Review — Object Detection Evaluation",
+      "question": "How is mAP computed for multiple object classes?",
+      "choices": [
+        "By averaging AP values across all classes",
+        "By averaging object sizes across all images",
+        "By summing all false positives only",
+        "By selecting the highest AP among classes"
+      ],
+      "correct": 0,
+      "explanation": "Mean average precision is the mean of the AP scores computed separately for each class."
+    },
+    {
+      "topic": "Midterm Review — Object Detection Evaluation",
+      "question": "What is the primary COCO mAP metric?",
+      "choices": [
+        "AP averaged over IoU thresholds from 0.50 to 0.95",
+        "AP measured only at IoU equal to 0.50",
+        "Recall measured only for the largest objects",
+        "Classification accuracy averaged across images"
+      ],
+      "correct": 0,
+      "explanation": "COCO's main metric averages AP over IoU thresholds 0.50, 0.55, ..., 0.95."
+    },
+    {
+      "topic": "Midterm Review — Object Detection Evaluation",
+      "question": "What does the COCO bbox format [x, y, width, height] mean?",
+      "choices": [
+        "Top-left corner coordinates plus box dimensions",
+        "Center coordinates plus normalized aspect ratio",
+        "Bottom-right corner coordinates plus class ID",
+        "IoU threshold plus confidence and class label"
+      ],
+      "correct": 0,
+      "explanation": "COCO bounding boxes use absolute pixel coordinates for the top-left corner and dimensions."
+    },
+    {
+      "topic": "Midterm Review — Feature Pyramid Networks",
+      "question": "What problem does a Feature Pyramid Network address?",
+      "choices": [
+        "Detecting objects at multiple scales",
+        "Replacing classification loss with regression loss",
+        "Removing all convolutional stages from CNNs",
+        "Turning object detection into text generation"
+      ],
+      "correct": 0,
+      "explanation": "FPNs combine features across scales so detectors can handle both small and large objects."
+    },
+    {
+      "topic": "Midterm Review — Feature Pyramid Networks",
+      "question": "What is the top-down pathway in FPN used for?",
+      "choices": [
+        "Adding stronger semantic features to higher-resolution maps",
+        "Sorting detections by confidence score",
+        "Computing class probabilities from raw logits",
+        "Reducing batch statistics across multiple GPUs"
+      ],
+      "correct": 0,
+      "explanation": "The top-down pathway upsamples semantically strong high-level features and merges them with lower-level feature maps."
+    },
+    {
+      "topic": "Midterm Review — Feature Pyramid Networks",
+      "question": "How does PANet extend FPN?",
+      "choices": [
+        "It adds a bottom-up path for stronger localization flow",
+        "It removes all lateral connections",
+        "It replaces feature pyramids with SVM classifiers",
+        "It uses only one feature map for every object size"
+      ],
+      "correct": 0,
+      "explanation": "PANet adds a bottom-up augmentation path to improve information flow for localization."
+    },
+    {
+      "topic": "Midterm Review — Feature Pyramid Networks",
+      "question": "What makes BiFPN different from traditional FPN addition?",
+      "choices": [
+        "It learns weights for feature fusion inputs",
+        "It removes both top-down and bottom-up paths",
+        "It uses only fully connected layers",
+        "It avoids using feature maps at multiple scales"
+      ],
+      "correct": 0,
+      "explanation": "BiFPN introduces learnable normalized weights so the model can control how much each input feature contributes."
+    },
+    {
+      "topic": "Final Review — RetinaNet & Focal Loss",
+      "question": "Why is focal loss useful in RetinaNet?",
+      "choices": [
+        "It increases the number of positive anchors used during training",
+        "It reduces the influence of easy examples during training",
+        "It replaces anchor-based prediction with anchor-free prediction",
+        "It removes the need for classification loss in dense detectors"
+      ],
+      "correct": 1,
+      "explanation": "Focal loss down-weights well-classified examples so training focuses more on hard or misclassified examples."
+    },
+    {
+      "topic": "Final Review — RetinaNet & Focal Loss",
+      "question": "What training issue motivated the use of focal loss in one-stage detectors?",
+      "choices": [
+        "The detector produced too few bounding box proposals",
+        "The model overfit because feature maps were too shallow",
+        "Easy negative examples dominated the training signal",
+        "Localization loss became larger than classification loss"
+      ],
+      "correct": 2,
+      "explanation": "One-stage detectors evaluate many dense locations, producing many easy negatives that can overwhelm training."
+    },
+    {
+      "topic": "Final Review — RetinaNet & Focal Loss",
+      "question": "In RetinaNet, how are P6 and P7 generated?",
+      "choices": [
+        "P6 comes from C4, and P7 is computed directly from C5",
+        "P6 and P7 are both copied from earlier ResNet stages",
+        "P6 and P7 are generated only during post-processing",
+        "P6 comes from C5, and P7 is computed from activated P6"
+      ],
+      "correct": 3,
+      "explanation": "P6 is obtained using a stride-2 convolution on C5, and P7 applies ReLU followed by a stride-2 convolution on P6."
+    },
+    {
+      "topic": "Final Review — YOLOv3",
+      "question": "Which statement best describes YOLOv3's backbone and prediction structure?",
+      "choices": [
+        "It uses Darknet-53 with skip connections and three prediction heads",
+        "It uses VGG-style layers with one prediction head at the final scale",
+        "It uses a Transformer encoder with dense region proposal heads",
+        "It uses ResNet-101 with separate heads for every object class"
+      ],
+      "correct": 0,
+      "explanation": "YOLOv3 uses Darknet-53 as a feature extractor, with skip connections and three prediction heads."
+    },
+    {
+      "topic": "Final Review — YOLOv3",
+      "question": "Which set of terms is part of the YOLOv3 loss?",
+      "choices": [
+        "Anchor, proposal, segmentation, and reconstruction loss",
+        "Coordinate, objectness, no-object, and classification loss",
+        "Attention, masking, positional, and contrastive loss",
+        "Pooling, normalization, softmax, and alignment loss"
+      ],
+      "correct": 1,
+      "explanation": "YOLOv3 combines coordinate loss, objectness loss, no-object loss, and classification loss."
+    },
+    {
+      "topic": "Final Review — Data Augmentation & CSPNet",
+      "question": "What is the main effect of mosaic data augmentation?",
+      "choices": [
+        "It removes background pixels to emphasize foreground object masks",
+        "It duplicates small objects so every grid cell contains an object",
+        "It mixes four images to expose objects at varied positions and scales",
+        "It replaces bounding box labels with image-level class labels"
+      ],
+      "correct": 2,
+      "explanation": "Mosaic augmentation combines four training images into one, helping the model learn smaller objects and varied localization."
+    },
+    {
+      "topic": "Final Review — Data Augmentation & CSPNet",
+      "question": "What does CSPNet primarily try to reduce?",
+      "choices": [
+        "The total number of classes in the output layer",
+        "The number of anchors assigned to each grid cell",
+        "The need for batch normalization after convolution",
+        "Duplicate gradient information during optimization"
+      ],
+      "correct": 3,
+      "explanation": "CSPNet splits feature maps to improve gradient flow and reduce duplicate gradient information."
+    },
+    {
+      "topic": "Final Review — Feature Pyramid Networks",
+      "question": "How does PANet modify the standard FPN idea?",
+      "choices": [
+        "It adds a bottom-up path to strengthen feature aggregation",
+        "It removes all low-level features from the prediction maps",
+        "It replaces pyramid features with recurrent hidden states",
+        "It predicts boxes only from the deepest feature map"
+      ],
+      "correct": 0,
+      "explanation": "PANet builds on FPN by adding a bottom-up augmentation path."
+    },
+    {
+      "topic": "Final Review — Bounding Box Losses",
+      "question": "Why is IoU loss weak for non-overlapping bounding boxes?",
+      "choices": [
+        "The IoU becomes negative and destabilizes training",
+        "The IoU is zero and gives little useful position signal",
+        "The IoU ignores the predicted class probabilities",
+        "The IoU becomes larger when boxes are farther apart"
+      ],
+      "correct": 1,
+      "explanation": "When boxes do not overlap, IoU is zero, so the loss provides weak guidance for moving the predicted box."
+    },
+    {
+      "topic": "Final Review — Bounding Box Losses",
+      "question": "What does DIoU add beyond overlap-based comparison?",
+      "choices": [
+        "A penalty based on the number of predicted object classes",
+        "A normalization term based on the model batch size",
+        "A penalty based on predicted and target box center distance",
+        "A classification margin between foreground and background"
+      ],
+      "correct": 2,
+      "explanation": "DIoU incorporates the normalized distance between the center points of the predicted and target boxes."
+    },
+    {
+      "topic": "Final Review — Bounding Box Losses",
+      "question": "Which geometric factor does CIoU add to DIoU?",
+      "choices": [
+        "Feature pyramid depth",
+        "Anchor assignment order",
+        "Objectness confidence",
+        "Aspect ratio consistency"
+      ],
+      "correct": 3,
+      "explanation": "CIoU includes overlap, center distance, and aspect ratio consistency."
+    },
+    {
+      "topic": "Final Review — RNN Training",
+      "question": "What happens during teacher forcing?",
+      "choices": [
+        "The ground-truth previous token is used as input during training",
+        "The model samples its own previous prediction during training",
+        "The hidden state is copied directly into the output layer",
+        "The loss is computed only after the final generated token"
+      ],
+      "correct": 0,
+      "explanation": "Teacher forcing feeds the true previous token instead of the model's previous prediction."
+    },
+    {
+      "topic": "Final Review — Recurrent Neural Networks",
+      "question": "Why do vanilla RNNs struggle with long sequences?",
+      "choices": [
+        "They require a separate parameter matrix for every time step",
+        "Gradients can shrink or grow across many recurrent steps",
+        "They cannot share weights across sequence positions",
+        "They must compute attention between every pair of tokens"
+      ],
+      "correct": 1,
+      "explanation": "Backpropagation through time repeatedly multiplies gradients, which can cause vanishing or exploding gradients."
+    },
+    {
+      "topic": "Final Review — LSTM",
+      "question": "What role does the LSTM cell state play?",
+      "choices": [
+        "It converts sequence models into convolutional models",
+        "It forces every time step to forget previous inputs",
+        "It provides a pathway for longer-term information flow",
+        "It removes the need for input and output gates"
+      ],
+      "correct": 2,
+      "explanation": "The LSTM cell state helps information and gradients flow across longer time spans."
+    },
+    {
+      "topic": "Final Review — LSTM",
+      "question": "If an LSTM forget gate stays near 1 for many steps, what is most likely?",
+      "choices": [
+        "Memory is erased, but gradients become more stable",
+        "The output gate stops controlling the hidden state",
+        "The model becomes identical to a feed-forward network",
+        "Memory is retained, but stale information may accumulate"
+      ],
+      "correct": 3,
+      "explanation": "A forget gate near 1 preserves memory and gradient flow, but always remembering can cause clutter or instability."
+    },
+    {
+      "topic": "Final Review — Sequence-to-Sequence Models",
+      "question": "What is the encoder-decoder bottleneck problem?",
+      "choices": [
+        "The input sequence is compressed into one context vector",
+        "The decoder uses too many independent classification heads",
+        "The encoder cannot process more than one token at a time",
+        "The model must use beam search during every training step"
+      ],
+      "correct": 0,
+      "explanation": "Basic encoder-decoder models may lose information because the whole input must be represented by a single context vector."
+    },
+    {
+      "topic": "Final Review — Attention Mechanism",
+      "question": "What does attention improve in sequence-to-sequence models?",
+      "choices": [
+        "It forces the encoder to produce one fixed vector only",
+        "It lets the decoder use multiple encoder hidden states",
+        "It removes the need to compute token probabilities",
+        "It prevents the decoder from using previous outputs"
+      ],
+      "correct": 1,
+      "explanation": "Attention allows the decoder to focus on different encoder hidden states at different decoding steps."
+    },
+    {
+      "topic": "Final Review — Transformers",
+      "question": "Why do Transformers require positional encodings?",
+      "choices": [
+        "The decoder cannot produce logits without them",
+        "The encoder uses recurrence only during inference",
+        "Self-attention alone does not encode token order",
+        "Feed-forward networks require sinusoidal inputs"
+      ],
+      "correct": 2,
+      "explanation": "Because Transformers lack recurrence and convolution, positional information must be injected into the input."
+    },
+    {
+      "topic": "Final Review — Transformers",
+      "question": "Why is scaled dot-product attention divided by sqrt(dk)?",
+      "choices": [
+        "To make all attention weights exactly equal at initialization",
+        "To remove the value vectors from the attention computation",
+        "To convert cross-attention into masked self-attention",
+        "To keep dot products from making softmax gradients too small"
+      ],
+      "correct": 3,
+      "explanation": "Scaling prevents large dot products from pushing softmax into low-gradient regions."
+    },
+    {
+      "topic": "Final Review — Transformers",
+      "question": "What is the purpose of multi-head attention?",
+      "choices": [
+        "To attend through multiple representation subspaces",
+        "To compute one attention map and reuse it everywhere",
+        "To replace positional encoding with recurrent memory",
+        "To make each token attend only to adjacent tokens"
+      ],
+      "correct": 0,
+      "explanation": "Multi-head attention allows the model to attend to different information from different subspaces and positions."
+    },
+    {
+      "topic": "Final Review — Transformers",
+      "question": "Why is Transformer encoder training highly parallelizable?",
+      "choices": [
+        "Each token must wait for the previous token's hidden state",
+        "All token interactions can be computed with batched matrices",
+        "The encoder only computes attention for the final token",
+        "The encoder ignores all pairwise token relationships"
+      ],
+      "correct": 1,
+      "explanation": "The encoder processes all input tokens simultaneously through matrix-based self-attention and feed-forward operations."
+    },
+    {
+      "topic": "Final Review — Transformers",
+      "question": "Why does the Transformer decoder use a causal mask?",
+      "choices": [
+        "To block attention to the encoder hidden states",
+        "To force all output positions to share one embedding",
+        "To prevent positions from attending to future tokens",
+        "To make decoding independent of previous tokens"
+      ],
+      "correct": 2,
+      "explanation": "The causal mask ensures each output position only depends on earlier positions."
+    },
+    {
+      "topic": "Final Review — Transformers",
+      "question": "What is the main computational drawback of self-attention?",
+      "choices": [
+        "Its cost is independent of the number of tokens",
+        "It cannot be implemented using matrix operations",
+        "It requires a separate model for every token position",
+        "Its cost grows quadratically with sequence length"
+      ],
+      "correct": 3,
+      "explanation": "Self-attention computes pairwise scores between tokens, so memory and computation scale quadratically with sequence length."
+    },
+    {
+      "topic": "Final Review — BERT",
+      "question": "Which objectives are used during BERT pre-training?",
+      "choices": [
+        "Masked Language Modeling and Next Sentence Prediction",
+        "Next-token prediction and reinforcement learning",
+        "Beam ranking and top-p sampling",
+        "Objectness prediction and coordinate regression"
+      ],
+      "correct": 0,
+      "explanation": "BERT is pre-trained with MLM and NSP objectives."
+    },
+    {
+      "topic": "Final Review — BERT",
+      "question": "What is BERT's pooler_output usually used for?",
+      "choices": [
+        "Token-level decoding using the final vocabulary logits",
+        "Sentence-level prediction using the processed CLS token",
+        "Box-level regression using the final hidden state",
+        "Subword merging using the tokenizer vocabulary"
+      ],
+      "correct": 1,
+      "explanation": "The pooler_output is based on the [CLS] representation and is used for tasks like classification or NLI."
+    },
+    {
+      "topic": "Final Review — Subword Tokenization",
+      "question": "Why are subword tokenizers preferred over pure word tokenizers?",
+      "choices": [
+        "They eliminate the need for embeddings entirely",
+        "They force every word to use exactly one token",
+        "They reduce out-of-vocabulary problems for rare words",
+        "They prevent punctuation from appearing in text"
+      ],
+      "correct": 2,
+      "explanation": "Subword tokenizers split rare words into known pieces, reducing reliance on unknown tokens."
+    },
+    {
+      "topic": "Final Review — Subword Tokenization",
+      "question": "Which algorithm is associated with BERT tokenization?",
+      "choices": [
+        "Top-p sampling",
+        "Greedy search",
+        "DropBlock",
+        "WordPiece"
+      ],
+      "correct": 3,
+      "explanation": "BERT uses WordPiece tokenization."
+    },
+    {
+      "topic": "Final Review — Sentence Embeddings",
+      "question": "Why is vanilla BERT inefficient for large-scale sentence similarity search?",
+      "choices": [
+        "It compares sentence pairs instead of precomputing sentence vectors",
+        "It cannot generate token embeddings for sentence pairs",
+        "It requires character-level tokenization for every sentence",
+        "It removes all context before computing similarity scores"
+      ],
+      "correct": 0,
+      "explanation": "Vanilla BERT often recomputes attention for each sentence pair rather than producing reusable standalone embeddings."
+    },
+    {
+      "topic": "Final Review — Sentence Embeddings",
+      "question": "What does Sentence-BERT change about using BERT for similarity?",
+      "choices": [
+        "It replaces attention with convolution for all NLP tasks",
+        "It learns fixed-dimensional embeddings for individual sentences",
+        "It trains only on masked tokens and ignores sentence pairs",
+        "It removes pooling from the sentence representation step"
+      ],
+      "correct": 1,
+      "explanation": "SBERT fine-tunes BERT/RoBERTa to produce meaningful fixed-dimensional sentence embeddings."
+    },
+    {
+      "topic": "Final Review — T5 & Text-to-Text Models",
+      "question": "How does T5 represent different NLP tasks?",
+      "choices": [
+        "As binary classification only",
+        "As masked-token prediction only",
+        "As text-to-text generation problems",
+        "As dense object detection problems"
+      ],
+      "correct": 2,
+      "explanation": "T5 casts tasks into a unified text-to-text format."
+    },
+    {
+      "topic": "Final Review — Decoder-Only Language Models",
+      "question": "Why are decoder-only Transformers effective for general-purpose generation?",
+      "choices": [
+        "They avoid tokenization during both training and inference",
+        "They use cross-attention at every layer by default",
+        "Their outputs are generated without probability scores",
+        "Their training objective matches autoregressive inference"
+      ],
+      "correct": 3,
+      "explanation": "Decoder-only models train with next-token prediction, which directly matches how they generate text."
+    },
+    {
+      "topic": "Final Review — Language Model Evaluation",
+      "question": "What does perplexity evaluate in a language model?",
+      "choices": [
+        "How well the model predicts a test sequence",
+        "How many layers the model uses during decoding",
+        "How many tokens are stored in the KV cache",
+        "How quickly the tokenizer segments words"
+      ],
+      "correct": 0,
+      "explanation": "Lower perplexity means the model assigns higher probability to the test data."
+    },
+    {
+      "topic": "Final Review — Text Generation Decoding",
+      "question": "What is greedy decoding?",
+      "choices": [
+        "Keeping several partial hypotheses at each step",
+        "Selecting the highest-probability token at each step",
+        "Sampling from a cumulative probability cutoff",
+        "Forcing all tokens to have equal probability"
+      ],
+      "correct": 1,
+      "explanation": "Greedy decoding chooses the most likely next token at every generation step."
+    },
+    {
+      "topic": "Final Review — Text Generation Decoding",
+      "question": "What does beam search maintain during decoding?",
+      "choices": [
+        "Only the single most likely next token",
+        "A random sample from the whole vocabulary",
+        "Several high-scoring partial sequences",
+        "A fixed set of masked input positions"
+      ],
+      "correct": 2,
+      "explanation": "Beam search tracks the top-k partial hypotheses and expands them over time."
+    },
+    {
+      "topic": "Final Review — Text Generation Decoding",
+      "question": "What is a tradeoff of increasing k in top-k sampling?",
+      "choices": [
+        "Lower diversity with only the safest completions",
+        "Exact equivalence to deterministic beam search",
+        "Removal of all low-probability token choices",
+        "Higher diversity with greater risk of poor tokens"
+      ],
+      "correct": 3,
+      "explanation": "A larger k includes more candidate tokens, increasing diversity but also risk."
+    },
+    {
+      "topic": "Final Review — Text Generation Decoding",
+      "question": "How does top-p sampling choose candidate tokens?",
+      "choices": [
+        "It uses the smallest set reaching probability mass p",
+        "It always chooses exactly p tokens from the vocabulary",
+        "It samples only from tokens with identical probabilities",
+        "It keeps all tokens whose logits are greater than p"
+      ],
+      "correct": 0,
+      "explanation": "Top-p sampling includes tokens until their cumulative probability reaches p."
+    },
+    {
+      "topic": "Final Review — Text Generation Decoding",
+      "question": "What is the effect of temperature greater than 1?",
+      "choices": [
+        "The distribution becomes sharper and more repetitive",
+        "The distribution becomes flatter and more diverse",
+        "The top token receives probability exactly equal to 1",
+        "The model stops using the softmax distribution"
+      ],
+      "correct": 1,
+      "explanation": "A temperature above 1 reduces logit differences, making probabilities more uniform."
+    },
+    {
+      "topic": "Final Review — Text Generation Decoding",
+      "question": "What happens as temperature approaches 0?",
+      "choices": [
+        "Every token receives the same probability",
+        "The model samples only from rare tokens",
+        "The largest-logit token dominates the distribution",
+        "The context window becomes infinitely large"
+      ],
+      "correct": 2,
+      "explanation": "As temperature approaches 0, the distribution becomes extremely peaked around the highest-logit token."
+    },
+    {
+      "topic": "Final Review — InstructGPT & RLHF",
+      "question": "Which sequence matches the InstructGPT training pipeline?",
+      "choices": [
+        "PPO, masked language modeling, then SFT",
+        "Beam search, top-k sampling, then RLHF",
+        "Tokenization, pooling, then classification",
+        "SFT, reward model training, then PPO"
+      ],
+      "correct": 3,
+      "explanation": "InstructGPT uses supervised fine-tuning, reward model training, and PPO-based reinforcement learning."
+    },
+    {
+      "topic": "Final Review — InstructGPT & RLHF",
+      "question": "In RLHF for language models, what is the policy?",
+      "choices": [
+        "The LLM distribution over next-token actions",
+        "The human label assigned to the final response",
+        "The tokenizer's mapping from text to IDs",
+        "The fixed dataset used for supervised learning"
+      ],
+      "correct": 0,
+      "explanation": "The policy is the language model, which outputs a probability distribution over possible next tokens."
+    }
+  ]
+}
